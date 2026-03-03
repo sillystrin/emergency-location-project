@@ -1,0 +1,7 @@
+{
+  "name": "Remix: Lighthouse Emergency Location",
+  "description": "A safety tool that converts GPS coordinates into a speech-optimized alphanumeric code for emergency situations.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
