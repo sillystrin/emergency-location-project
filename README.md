@@ -1,20 +1,23 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Location Translator: Low-Entropy Alphanumeric Hashing
 
-# Run and deploy your AI Studio app
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Stability: Alpha](https://img.shields.io/badge/Stability-Alpha-orange.svg)](#)
 
-This contains everything you need to run your app locally.
+**Location Translator** is a specialized coordinate-to-string hashing system designed for high-stress, low-bandwidth environments like emergency search and rescue (SAR) and disaster response.
 
-View your app in AI Studio: https://ai.studio/apps/fcb322f0-9a56-49bd-8f52-1f0f858bf90d
+Traditional GPS coordinates (e.g., `40.712776, -74.005974`) are difficult to communicate over radio and prone to transcription errors. Location Translator converts these into short, deterministic, and phonetically distinct alphanumeric strings.
 
-## Run Locally
+## 🌟 Key Innovations
 
-**Prerequisites:**  Node.js
+- **Low-Entropy Alphabet:** Uses a custom 32-character set that excludes ambiguous characters (`0`, `O`, `1`, `I`, `8`, `B`) to prevent misinterpretation during voice transmission.
+- **Spatial Locality:** Uses bit-interleaving (Morton-order curves) so that locations physically near each other produce similar hashes.
+- **Variable Precision:** The length of the hash (e.g., 4, 6, or 8 characters) directly correlates to the geographic "zoom level" or accuracy required.
+- **Checksum Validation:** Includes a trailing Luhn-mod-32 character to detect single-character errors or transpositions immediately.
 
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+
+---
+
+## 🛠 Installation
+
+No installation necessary: works on the website as long as the user has service.
