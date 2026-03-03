@@ -31,7 +31,7 @@ export default function App() {
             <div className="w-8 h-8 bg-[#1a73e8] rounded-lg flex items-center justify-center shadow-sm">
               <Shield className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white transition-colors duration-300">getmap</h1>
+            <h1 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white transition-colors duration-300">map by Lighthouse</h1>
           </div>
           
           <div className="flex items-center gap-4">
@@ -56,7 +56,7 @@ export default function App() {
                 }`}
               >
                 <Search className="w-4 h-4" />
-                Locate
+                Dispatch
               </button>
             </div>
             
