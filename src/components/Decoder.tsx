@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Search, Map, AlertCircle, ArrowRight, ExternalLink } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Search, Map, AlertCircle, ArrowRight, ExternalLink, MapPin, CheckCircle2 } from 'lucide-react';
 import { decodeLatLng, fixTypos } from '../utils/codec';
 
 export default function Decoder() {
@@ -7,26 +7,25 @@ export default function Decoder() {
   const [result, setResult] = useState<{ lat: number; lng: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [suggestion, setSuggestion] = useState<string | null>(null);
+  const [importedMessage, setImportedMessage] = useState<string | null>(null);
 
-  const handleDecode = (e: React.FormEvent) => {
-    e.preventDefault();
+  const processCode = (rawCode: string, isImport: boolean = false) => {
     setError(null);
     setResult(null);
     setSuggestion(null);
+    if (!isImport) setImportedMessage(null);
 
-    const rawCode = input.trim().toUpperCase();
     if (!rawCode) {
       setError('Please enter an emergency code.');
       return;
     }
 
-    // Attempt to decode directly
     let decoded = decodeLatLng(rawCode);
     
     if (decoded) {
       setResult(decoded);
+      if (isImport) setImportedMessage('Location Code Imported');
     } else {
-      // If invalid, try fuzzy matching
       const fixedCode = fixTypos(rawCode);
       const fixedDecoded = decodeLatLng(fixedCode);
       
@@ -34,11 +33,27 @@ export default function Decoder() {
         setSuggestion(fixedCode);
         setResult(fixedDecoded);
         setError('Invalid characters detected. We applied fuzzy matching to find the closest valid code.');
+        if (isImport) setImportedMessage('Location Code Imported (with corrections)');
       } else {
         setError('Invalid emergency code format. Please check the code and try again.');
       }
     }
   };
+
+  const handleDecode = (e: React.FormEvent) => {
+    e.preventDefault();
+    processCode(input.trim().toUpperCase());
+  };
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const codeParam = params.get('c');
+    if (codeParam) {
+      const upperCode = codeParam.toUpperCase();
+      setInput(upperCode);
+      processCode(upperCode, true);
+    }
+  }, []);
 
   const handleOpenMaps = () => {
     if (result) {
@@ -77,6 +92,13 @@ export default function Decoder() {
           </button>
         </form>
 
+        {importedMessage && (
+          <div className="p-4 bg-green-50 dark:bg-green-900/20 text-green-800 dark:text-green-400 rounded-xl flex items-start gap-3 border border-green-100 dark:border-green-900/50 transition-colors duration-300">
+            <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-green-600 dark:text-green-500" />
+            <p className="text-sm font-medium">{importedMessage}</p>
+          </div>
+        )}
+
         {error && (
           <div className="p-4 bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-400 rounded-xl flex items-start gap-3 border border-amber-100 dark:border-amber-900/50 transition-colors duration-300">
             <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-amber-600 dark:text-amber-500" />
@@ -93,14 +115,30 @@ export default function Decoder() {
 
         {result && (
           <div className="space-y-4 pt-4 border-t border-gray-100 dark:border-gray-800 transition-colors duration-300">
-            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-between transition-colors duration-300">
-              <div className="space-y-1">
-                <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Coordinates</p>
-                <p className="text-lg font-mono text-gray-900 dark:text-white">
-                  {result.lat.toFixed(6)}, {result.lng.toFixed(6)}
-                </p>
+            <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-colors duration-300">
+              <div className="px-4 py-2 border-b border-gray-100 dark:border-gray-800 flex items-center gap-2">
+                <Map className="w-4 h-4 text-blue-500" />
+                <span className="text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wider">Position Confirmation</span>
               </div>
-              <Map className="w-8 h-8 text-blue-500 opacity-50" />
+              <div className="w-full h-[200px] bg-gray-200 dark:bg-gray-700">
+                <iframe
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                  src={`https://maps.google.com/maps?q=${result.lat},${result.lng}&z=15&output=embed`}
+                ></iframe>
+              </div>
+              <div className="px-4 py-3 flex items-center justify-between">
+                <div className="space-y-1">
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Coordinates</p>
+                  <p className="text-lg font-mono text-gray-900 dark:text-white">
+                    {result.lat.toFixed(6)}, {result.lng.toFixed(6)}
+                  </p>
+                </div>
+              </div>
             </div>
 
             <button

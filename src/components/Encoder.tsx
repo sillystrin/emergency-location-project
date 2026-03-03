@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Volume2, Copy, AlertTriangle, Loader2, Check, ExternalLink } from 'lucide-react';
+import { MapPin, Volume2, Copy, AlertTriangle, Loader2, Check, ExternalLink, Share } from 'lucide-react';
 import { encodeLatLng, speakCode } from '../utils/codec';
 
 export default function Encoder() {
@@ -8,6 +8,7 @@ export default function Encoder() {
   const [code, setCode] = useState<string | null>(null);
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
 
   const handleGetLocation = () => {
     setLoading(true);
@@ -42,6 +43,31 @@ export default function Encoder() {
       navigator.clipboard.writeText(code);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const handleShare = async () => {
+    if (code) {
+      const url = `${window.location.origin}/?c=${code}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Emergency Location Code',
+            text: `My emergency location code is ${code}`,
+            url: url,
+          });
+        } catch (err) {
+          if ((err as Error).name !== 'AbortError') {
+            navigator.clipboard.writeText(url);
+            setShareCopied(true);
+            setTimeout(() => setShareCopied(false), 2000);
+          }
+        }
+      } else {
+        navigator.clipboard.writeText(url);
+        setShareCopied(true);
+        setTimeout(() => setShareCopied(false), 2000);
+      }
     }
   };
 
@@ -85,28 +111,51 @@ export default function Encoder() {
           </div>
           
           <div className="p-6 space-y-6">
-            <div className="flex gap-4">
+            <div className="flex gap-2 sm:gap-4">
               <button
                 onClick={() => speakCode(code)}
-                className="flex-1 flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white py-4 rounded-xl font-medium transition-colors"
+                className="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white py-3 sm:py-4 rounded-xl font-medium transition-colors text-xs sm:text-base"
               >
                 <Volume2 className="w-5 h-5" />
-                Read Aloud
+                <span>Read</span>
               </button>
               <button
                 onClick={handleCopy}
-                className="flex-1 flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white py-4 rounded-xl font-medium transition-colors"
+                className="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white py-3 sm:py-4 rounded-xl font-medium transition-colors text-xs sm:text-base"
               >
                 {copied ? <Check className="w-5 h-5 text-green-600 dark:text-green-400" /> : <Copy className="w-5 h-5" />}
-                {copied ? 'Copied!' : 'Copy'}
+                <span>{copied ? 'Copied' : 'Copy'}</span>
+              </button>
+              <button
+                onClick={handleShare}
+                className="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white py-3 sm:py-4 rounded-xl font-medium transition-colors text-xs sm:text-base"
+              >
+                {shareCopied ? <Check className="w-5 h-5 text-green-600 dark:text-green-400" /> : <Share className="w-5 h-5" />}
+                <span>{shareCopied ? 'Copied' : 'Share'}</span>
               </button>
             </div>
 
             {coords && (
               <div className="space-y-4">
-                <div className="flex items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 py-3 rounded-lg border border-gray-100 dark:border-gray-800 transition-colors duration-300">
-                  <MapPin className="w-4 h-4" />
-                  <span>{coords.lat.toFixed(6)}, {coords.lng.toFixed(6)}</span>
+                <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-colors duration-300">
+                  <div className="px-4 py-2 border-b border-gray-100 dark:border-gray-800 flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-blue-500" />
+                    <span className="text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wider">Position Confirmation</span>
+                  </div>
+                  <div className="w-full h-[200px] bg-gray-200 dark:bg-gray-700">
+                    <iframe
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      loading="lazy"
+                      allowFullScreen
+                      referrerPolicy="no-referrer-when-downgrade"
+                      src={`https://maps.google.com/maps?q=${coords.lat},${coords.lng}&z=15&output=embed`}
+                    ></iframe>
+                  </div>
+                  <div className="px-4 py-3 flex items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+                    <span>{coords.lat.toFixed(6)}, {coords.lng.toFixed(6)}</span>
+                  </div>
                 </div>
                 <button
                   onClick={handleOpenMaps}

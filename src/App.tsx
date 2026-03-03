@@ -9,6 +9,13 @@ export default function App() {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('c')) {
+      setActiveTab('decoder');
+    }
+  }, []);
+
+  useEffect(() => {
     if (isDarkMode) {
       document.documentElement.classList.add('dark');
     } else {
@@ -24,7 +31,7 @@ export default function App() {
             <div className="w-8 h-8 bg-[#1a73e8] rounded-lg flex items-center justify-center shadow-sm">
               <Shield className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-xl font-bold tracking-tight">Lighthouse</h1>
+            <h1 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white transition-colors duration-300">getmap</h1>
           </div>
           
           <div className="flex items-center gap-4">
@@ -49,7 +56,7 @@ export default function App() {
                 }`}
               >
                 <Search className="w-4 h-4" />
-                Dispatcher
+                Locate
               </button>
             </div>
             
@@ -88,20 +95,28 @@ export default function App() {
     <footer className="py-10 text-center">
   <div className="max-w-xl mx-auto px-6">
     
-    {/* High-Visibility Privacy Statement (Universal Gray) */}
-    <p className="text-base font-bold text-gray-700 mb-1">
+    {/* High-Visibility Privacy Statement */}
+    <p className="text-base font-bold text-gray-900 dark:text-gray-100 mb-1 transition-colors duration-300">
       We do not store your location.
     </p>
-    <p className="text-sm text-gray-600 mb-6">
+    <p className="text-sm text-gray-600 dark:text-gray-400 mb-6 transition-colors duration-300">
       All conversions happen locally on your device.
     </p>
 
     {/* Thin separator line that works on both modes */}
     <div className="pt-4 border-t border-gray-200">
-      <p className="text-[11px] text-gray-400 tracking-tight">
+      <p className="text-[11px] text-gray-400 tracking-tight mb-2">
         Beta Prototype: For demonstration only. <br />
         Always stay on the line with emergency services.
       </p>
+      <a 
+        href="https://github.com/sillystrin/emergency-location-project" 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        className="text-[11px] text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+      >
+        Open Source Protocol
+      </a>
     </div>
 
   </div>
