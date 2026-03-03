@@ -67,7 +67,7 @@ export default function App() {
       </main>
       
       <footer className="py-6 text-center text-sm text-gray-400">
-        <p>Lighthouse Emergency Location System &bull; Prototype</p>
+        <p>Beta Prototype: For demonstration purposes only. Always stay on the line with 911.</p>
       </footer>
     </div>
   );

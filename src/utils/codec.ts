@@ -51,9 +51,43 @@ export function fixTypos(code: string): string {
 
 export function speakCode(code: string) {
     if ('speechSynthesis' in window) {
-        const text = code.split('').map(c => c === '-' ? 'dash' : c).join(' ');
+        const phoneticMap: Record<string, string> = {
+            'A': 'A as in Alpha',
+            'B': 'B as in Bravo',
+            'C': 'C as in Charlie',
+            'D': 'D as in Delta',
+            'E': 'E as in Echo',
+            'F': 'F as in Foxtrot',
+            'G': 'G as in Golf',
+            'H': 'H as in Hotel',
+            'I': 'I as in India',
+            'J': 'J as in Juliet',
+            'K': 'K as in Kilo',
+            'L': 'L as in Lima',
+            'M': 'M as in Mike',
+            'N': 'N as in November',
+            'O': 'O as in Oscar',
+            'P': 'P as in Papa',
+            'Q': 'Q as in Quebec',
+            'R': 'R as in Romeo',
+            'S': 'S as in Sierra',
+            'T': 'T as in Tango',
+            'U': 'U as in Uniform',
+            'V': 'V as in Victor',
+            'W': 'W as in Whiskey',
+            'X': 'X as in X-ray',
+            'Y': 'Y as in Yankee',
+            'Z': 'Z as in Zulu'
+        };
+
+        const text = code.split('').map(c => {
+            if (c === '-') return 'dash';
+            if (phoneticMap[c.toUpperCase()]) return phoneticMap[c.toUpperCase()];
+            return c;
+        }).join('. ');
+        
         const utterance = new SpeechSynthesisUtterance(text);
-        utterance.rate = 0.8;
+        utterance.rate = 0.6; // Slower rate
         window.speechSynthesis.speak(utterance);
     }
 }
