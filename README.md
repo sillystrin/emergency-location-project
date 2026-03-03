@@ -1,6 +1,6 @@
 # Location Translator: Low-Entropy Alphanumeric Hashing
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)
 [![Stability: Alpha](https://img.shields.io/badge/Stability-Alpha-orange.svg)](#)
 
 **Location Translator** is a specialized coordinate-to-string hashing system designed for high-stress, low-bandwidth environments like emergency search and rescue (SAR) and disaster response.
@@ -21,3 +21,12 @@ Traditional GPS coordinates (e.g., `40.712776, -74.005974`) are difficult to com
 ## 🛠 Installation
 
 No installation necessary: works on the website as long as the user has service.
+
+## ⚖️ License
+
+This work is licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+* **Non-Commercial:** You may not use this for commercial purposes or sell it.
+* **ShareAlike:** If you modify the code, you must share your version under this same license.
+* **Attribution:** You must give credit to the original author.
+see full license file for more information.
