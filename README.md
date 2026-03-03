@@ -1,6 +1,6 @@
 # Location Translator: Low-Entropy Alphanumeric Hashing
 
-![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Stability: Alpha](https://img.shields.io/badge/Stability-Alpha-orange.svg)](#)
 
 **Location Translator** is a specialized coordinate-to-string hashing system designed for high-stress, low-bandwidth environments like emergency search and rescue (SAR) and disaster response.
