@@ -85,9 +85,27 @@ export default function App() {
         </div>
       </main>
       
-      <footer className="py-6 text-center text-sm text-gray-400">
-        <p>Beta Prototype: For demonstration purposes only. Always stay on the line with 911.</p>
-      </footer>
+    <footer className="py-10 text-center">
+  <div className="max-w-xl mx-auto px-6">
+    
+    {/* High-Visibility Privacy Statement (Universal Gray) */}
+    <p className="text-base font-bold text-gray-700 mb-1">
+      We do not store your location.
+    </p>
+    <p className="text-sm text-gray-600 mb-6">
+      All conversions happen locally on your device.
+    </p>
+
+    {/* Thin separator line that works on both modes */}
+    <div className="pt-4 border-t border-gray-200">
+      <p className="text-[11px] text-gray-400 tracking-tight">
+        Beta Prototype: For demonstration only. <br />
+        Always stay on the line with emergency services.
+      </p>
+    </div>
+
+  </div>
+</footer>
     </div>
   );
 }
