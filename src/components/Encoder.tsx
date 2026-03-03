@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Volume2, Copy, AlertTriangle, Loader2, Check } from 'lucide-react';
+import { MapPin, Volume2, Copy, AlertTriangle, Loader2, Check, ExternalLink } from 'lucide-react';
 import { encodeLatLng, speakCode } from '../utils/codec';
 
 export default function Encoder() {
@@ -45,11 +45,18 @@ export default function Encoder() {
     }
   };
 
+  const handleOpenMaps = () => {
+    if (coords) {
+      const url = `https://www.google.com/maps/search/?api=1&query=${coords.lat},${coords.lng}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  };
+
   return (
     <div className="flex flex-col items-center justify-center w-full max-w-md mx-auto space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold tracking-tight text-gray-900">Emergency Location</h2>
-        <p className="text-gray-500">Get a speech-optimized code to read to 911 dispatchers.</p>
+        <h2 className="text-3xl font-bold tracking-tight dark:text-white text-gray-900 transition-colors duration-300">Emergency Location</h2>
+        <p className="text-gray-500 dark:text-gray-400 transition-colors duration-300">Get a speech-optimized code to read to 911 dispatchers.</p>
       </div>
 
       {!code ? (
@@ -69,7 +76,7 @@ export default function Encoder() {
           </span>
         </button>
       ) : (
-        <div className="w-full bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+        <div className="w-full bg-white dark:bg-[#1a1919] rounded-3xl shadow-xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-colors duration-300">
           <div className="bg-[#1a73e8] p-6 text-center">
             <h3 className="text-blue-100 font-medium uppercase tracking-widest text-sm mb-2">Your Emergency Code</h3>
             <div className="text-5xl sm:text-6xl font-mono font-bold text-white tracking-widest">
@@ -81,30 +88,39 @@ export default function Encoder() {
             <div className="flex gap-4">
               <button
                 onClick={() => speakCode(code)}
-                className="flex-1 flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-900 py-4 rounded-xl font-medium transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white py-4 rounded-xl font-medium transition-colors"
               >
                 <Volume2 className="w-5 h-5" />
                 Read Aloud
               </button>
               <button
                 onClick={handleCopy}
-                className="flex-1 flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-900 py-4 rounded-xl font-medium transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white py-4 rounded-xl font-medium transition-colors"
               >
-                {copied ? <Check className="w-5 h-5 text-green-600" /> : <Copy className="w-5 h-5" />}
+                {copied ? <Check className="w-5 h-5 text-green-600 dark:text-green-400" /> : <Copy className="w-5 h-5" />}
                 {copied ? 'Copied!' : 'Copy'}
               </button>
             </div>
 
             {coords && (
-              <div className="flex items-center justify-center gap-2 text-sm text-gray-500 bg-gray-50 py-3 rounded-lg border border-gray-100">
-                <MapPin className="w-4 h-4" />
-                <span>{coords.lat.toFixed(6)}, {coords.lng.toFixed(6)}</span>
+              <div className="space-y-4">
+                <div className="flex items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 py-3 rounded-lg border border-gray-100 dark:border-gray-800 transition-colors duration-300">
+                  <MapPin className="w-4 h-4" />
+                  <span>{coords.lat.toFixed(6)}, {coords.lng.toFixed(6)}</span>
+                </div>
+                <button
+                  onClick={handleOpenMaps}
+                  className="w-full flex items-center justify-center gap-2 bg-gray-900 dark:bg-white hover:bg-black dark:hover:bg-gray-200 text-white dark:text-gray-900 py-4 rounded-xl font-medium transition-colors"
+                >
+                  Open in Google Maps
+                  <ExternalLink className="w-5 h-5" />
+                </button>
               </div>
             )}
 
             <button
               onClick={() => setCode(null)}
-              className="w-full text-center text-[#1a73e8] font-medium hover:text-blue-700 py-2"
+              className="w-full text-center text-[#1a73e8] dark:text-blue-400 font-medium hover:text-blue-700 dark:hover:text-blue-300 py-2 transition-colors duration-300"
             >
               Generate New Code
             </button>
@@ -113,7 +129,7 @@ export default function Encoder() {
       )}
 
       {error && (
-        <div className="p-4 bg-red-50 text-red-700 rounded-xl flex items-start gap-3 w-full border border-red-100">
+        <div className="p-4 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 rounded-xl flex items-start gap-3 w-full border border-red-100 dark:border-red-900/50 transition-colors duration-300">
           <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
           <p className="text-sm">{error}</p>
         </div>
