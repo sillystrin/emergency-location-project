@@ -17,7 +17,8 @@ A single formatting mix-up (e.g., reading **Degrees, Minutes, Seconds** while a 
 **Lighthouse** converts raw latitude and longitude into short, deterministic, voice-safe alphanumeric codes entirely client-side—with zero backend or database required.
 
 ### Key Features
-* **Voice-Safe 32-Character Alphabet:** Excludes visually and phonetically ambiguous characters (`0`, `O`, `1`, `I`, `8`, `B`) to prevent transcription errors over radio or voice calls.
+* **Voice-Safe 32-Character Alphabet:** Excludes visually and phonetically ambiguous characters (`0`, `O`, `1`, `I`, `8`, `B`) to prevent misinterpretation during voice transmission.
+* **Automatic Phonetic Word Readout:** Displays clear phonetic words (*Alpha, Bravo, Charlie...*) alongside every generated code so stressed callers never have to guess how to spell letters over a weak signal.
 * **Built-In Luhn-mod-32 Checksum:** Appends a validation character that immediately flags single-character typos or transposed digits—catching human error before search teams deploy.
 * **Spatial Locality (Morton-Order Curves):** Uses bit-interleaving so physically adjacent locations share similar prefixes, giving dispatchers immediate regional context.
 * **Variable Precision:** Adjusts code length (4, 6, or 8+ characters) to match the required zoom level, from broad search grids down to a few meters.
@@ -31,6 +32,7 @@ A single formatting mix-up (e.g., reading **Degrees, Minutes, Seconds** while a 
 | :--- | :---: | :---: | :---: |
 | **Voice-Friendly Length** | ❌ Long, symbol-heavy | ✅ Short alphanumeric | ✅ Short alphanumeric |
 | **Ambiguous Characters Removed** | ❌ No | ✅ Yes | ✅ Yes (`0/O`, `1/I`, `8/B` excluded) |
+| **Phonetic Readout Helper** | ❌ None | ❌ None | ✅ **Built-in word readout** |
 | **Built-In Typo Checksum** | ❌ None | ❌ None | ✅ **Luhn-mod-32 validation** |
 | **Works Offline / Zero Database** | ✅ Yes | ✅ Yes | ✅ Yes |
 
