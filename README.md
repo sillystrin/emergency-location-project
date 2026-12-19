@@ -1,32 +1,69 @@
-# Location Translator: Low-Entropy Alphanumeric Hashing
+# Lighthouse (`getmap.live`)
+**A voice-safe, checksum-verified spatial hashing system built for high-stress emergencies and zero-data environments.**
 
-[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-[![Stability: Alpha](https://img.shields.io/badge/Stability-Alpha-orange.svg)](#)
+![License: CC BY-NC-SA 4.0](https://shields.io)
+![Status: Active Prototype](https://shields.io)
 
-**Location Translator** is a specialized coordinate-to-string hashing system designed for high-stress, low-bandwidth environments like emergency search and rescue (SAR) and disaster response.
-
-Traditional GPS coordinates (e.g., `40.712776, -74.005974`) are difficult to communicate over radio and prone to transcription errors. Location Translator converts these into short, deterministic, and phonetically distinct alphanumeric strings.
-
-## 🌟 Key Innovations
-
-- **Low-Entropy Alphabet:** Uses a custom 32-character set that excludes ambiguous characters (`0`, `O`, `1`, `I`, `8`, `B`) to prevent misinterpretation during voice transmission.
-- **Spatial Locality:** Uses bit-interleaving (Morton-order curves) so that locations physically near each other produce similar hashes.
-- **Variable Precision:** The length of the hash (e.g., 4, 6, or 8 characters) directly correlates to the geographic "zoom level" or accuracy required.
-- **Checksum Validation:** Includes a trailing Luhn-mod-32 character to detect single-character errors or transpositions immediately.
-
-
+🌐 **Live Demo:** [getmap.live](https://getmap.live)
 
 ---
 
-## 🛠 Installation
+## 🚨 The Problem
+When hikers, off-roaders, or drivers get stranded in remote areas, jurisdiction handoffs and legacy dispatch systems often force callers to read raw GPS coordinates aloud over weak phone or radio connections. 
 
-No installation necessary: works on the website as long as the user has service.
+A single formatting mix-up (e.g., reading **Degrees, Minutes, Seconds** while a dispatcher enters **Decimal Degrees**) can shift a plotted rescue location by **15 to 30+ miles**. Even existing grid systems like Google's **Plus Codes** lack built-in error detection—meaning one misheard letter over a static-filled call silently points rescuers to the wrong place.
+
+## 💡 The Solution
+**Lighthouse** converts raw latitude and longitude into short, deterministic, voice-safe alphanumeric codes entirely client-side—with zero backend or database required.
+
+### Key Features
+* **Voice-Safe 32-Character Alphabet:** Excludes visually and phonetically ambiguous characters (`0`, `O`, `1`, `I`, `8`, `B`) to prevent transcription errors over radio or voice calls.
+* **Built-In Luhn-mod-32 Checksum:** Appends a validation character that immediately flags single-character typos or transposed digits—catching human error before search teams deploy.
+* **Spatial Locality (Morton-Order Curves):** Uses bit-interleaving so physically adjacent locations share similar prefixes, giving dispatchers immediate regional context.
+* **Variable Precision:** Adjusts code length (4, 6, or 8+ characters) to match the required zoom level, from broad search grids down to a few meters.
+* **100% Client-Side & Zero-Dependency:** Runs pure math in TypeScript with no map tiles, API keys, or server round-trips required.
+
+---
+
+## 📊 How It Compares
+
+| Feature | Raw GPS (DMS / Decimal) | Google Plus Codes | **Lighthouse (`getmap.live`)** |
+| :--- | :---: | :---: | :---: |
+| **Voice-Friendly Length** | ❌ Long, symbol-heavy | ✅ Short alphanumeric | ✅ Short alphanumeric |
+| **Ambiguous Characters Removed** | ❌ No | ✅ Yes | ✅ Yes (`0/O`, `1/I`, `8/B` excluded) |
+| **Built-In Typo Checksum** | ❌ None | ❌ None | ✅ **Luhn-mod-32 validation** |
+| **Works Offline / Zero Database** | ✅ Yes | ✅ Yes | ✅ Yes |
+
+---
+
+## 🚀 Getting Started
+
+### Run Locally
+```bash
+# Clone the repository
+git clone https://github.com
+cd emergency-location-project
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+```
+
+### Build for Production
+```bash
+npm run build
+```
+
+---
+
+## 🗺️ Roadmap
+* [ ] **Offline PWA Caching:** Service worker support so the app loads instantaneously in dead zones after one visit.
+* [ ] **NATO Phonetic Readout:** Automatic phonetic spelling (*e.g., Kilo - Seven - Mike*) beneath every generated hash.
+* [ ] **Offline Breadcrumb Backtracker:** Passive 20-step hash logging with a one-tap **"Retrace Steps"** compass arrow to guide lost hikers back to their starting point without map tiles.
+
+---
 
 ## ⚖️ License
-
-This work is licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-nc-sa/4.0/).
-
-* **Non-Commercial:** You may not use this for commercial purposes or sell it.
-* **ShareAlike:** If you modify the code, you must share your version under this same license.
-* **Attribution:** You must give credit to the original author.
-see full license file for more information.
+This project is licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org).
